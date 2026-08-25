@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    /*
+      Shared press-feedback: buttons should feel like they're actually
+      listening. Scale stays subtle (not too theatrical), duration stays
+      under the 300ms UI ceiling, and reduced-motion users get an instant
+      state change instead of a disorienting scale.
+    */
+    .press-feedback {
+        transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .press-feedback:active {
+        transform: scale(0.96);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .press-feedback {
+            transition-duration: 1ms;
+        }
+        .press-feedback:active {
+            transform: none;
+        }
+    }
+}
+
+/*
+  Shared Vue <Transition name="badge-pop"> — for status badges/pills that
+  appear and disappear as live state changes (round activated, round
+  locked, etc). Never scales from 0 — even a barely-visible starting
+  scale reads as "appearing" rather than "materializing from nothing".
+*/
+.badge-pop-enter-active,
+.badge-pop-leave-active {
+    transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.badge-pop-enter-from,
+.badge-pop-leave-to {
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-pop-enter-active,
+    .badge-pop-leave-active {
+        transition-duration: 1ms;
+    }
+    .badge-pop-enter-from,
+    .badge-pop-leave-to {
+        transform: none;
+    }
+}
+
+/*
+  Shared Vue <Transition name="banner-pop"> — for one-off confirmation
+  banners (new judge pin code, etc). These appear rarely per session, so a
+  touch more presence than badge-pop is appropriate.
+*/
+.banner-pop-enter-active {
+    transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1), transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.banner-pop-leave-active {
+    transition: opacity 150ms ease-in, transform 150ms ease-in;
+}
+.banner-pop-enter-from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+}
+.banner-pop-leave-to {
+    opacity: 0;
+    transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-pop-enter-active,
+    .banner-pop-leave-active {
+        transition-duration: 1ms;
+    }
+    .banner-pop-enter-from,
+    .banner-pop-leave-to {
+        transform: none;
+    }
+}
